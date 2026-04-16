@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Lost and Found Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">LOST AND FOUND TRACKER</div>
+
+<div class="container">
+
+  <div class="sidebar">
+    <button onclick="show('home', this); loadDashboard()">Home</button>
+    <button onclick="show('addLost', this)">Add Lost</button>
+    <button onclick="show('addFound', this)">Add Found</button>
+    <button onclick="show('viewLost', this); loadLost()">View Lost</button>
+    <button onclick="show('viewFound', this); loadFound()">View Found</button>
+    <button onclick="show('matches', this); loadMatches()">Matches</button>
+    <button onclick="show('lookup', this)">Search</button>
+  </div>
+
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="home" class="section">
+      <h2>Dashboard</h2>
+
+      <div class="stats">
+        <div class="card">
+          <h3 id="totalLost">0</h3>
+          <p>Lost Items</p>
+        </div>
+
+        <div class="card">
+          <h3 id="totalFound">0</h3>
+          <p>Found Items</p>
+        </div>
+
+        <div class="card">
+          <h3 id="totalMatch">0</h3>
+          <p>Matches</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="addLost" class="section">
+      <h2>Add Lost Item</h2>
+      <input id="lName" placeholder="Full Name">
+      <input id="lStudent" placeholder="Student ID">
+      <input id="lItem" placeholder="Item">
+      <input id="lPlace" placeholder="Place">
+      <button onclick="addLost()">Save</button>
+    </div>
+
+    <div id="addFound" class="section">
+      <h2>Add Found Item</h2>
+      <input id="fName" placeholder="Full Name">
+      <input id="fStudent" placeholder="Student ID">
+      <input id="fItem" placeholder="Item">
+      <input id="fPlace" placeholder="Place">
+      <button onclick="addFound()">Save</button>
+    </div>
+
+    <div id="viewLost" class="section">
+      <h2>Lost Items</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th><th>ID</th><th>Item</th><th>Place</th>
+          </tr>
+        </thead>
+        <tbody id="lostList"></tbody>
+      </table>
+    </div>
+
+    <div id="viewFound" class="section">
+      <h2>Found Items</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th><th>ID</th><th>Item</th><th>Place</th>
+          </tr>
+        </thead>
+        <tbody id="foundList"></tbody>
+      </table>
+    </div>
+
+    <div id="matches" class="section">
+      <h2>Matches</h2>
+      <ul id="matchList"></ul>
+    </div>
+
+    <div id="lookup" class="section">
+      <h2>Search</h2>
+      <input id="searchInput" placeholder="Search item">
+      <button onclick="searchItem()">Search</button>
+      <ul id="result"></ul>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
